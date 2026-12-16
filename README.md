@@ -1,8 +1,8 @@
 # Sofa Fluff Denial: Pairwise Image Judge
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1)
-[![slug](https://img.shields.io/badge/slug-u--bryanphan--sofa--fluff--denial--pairwise--image--judge--48346fd1-lightgrey)](https://make.fun/bounty/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1)
-[![repo](https://img.shields.io/badge/repo-sofa--fluff--0751--dec16-green)](https://github.com/qingwaUU/sofa-fluff-0751-dec16)
+![make.fun bounty](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1.svg)
+![rank](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/qingwaUU/sofa-fluff-0751-dec16/rank.svg)
+![reward](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/qingwaUU/sofa-fluff-0751-dec16/reward.svg)
 
 Bounty: [Sofa Fluff Denial: Pairwise Image Judge](https://make.fun/bounty/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1)
 
