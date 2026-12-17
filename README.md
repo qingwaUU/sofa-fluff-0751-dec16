@@ -8,18 +8,19 @@ Bounty: [Sofa Fluff Denial: Pairwise Image Judge](https://make.fun/bounty/u-brya
 
 ## Description
 
-A golden retriever sits proudly — chest out, chin up, one paw raised in a
-"who, me?" gesture — in the middle of an exploded teal sofa. The two torn
-cushion halves lean away from the blast centre with cream lining and
-stuffing spilling from their jagged tears, exposed springs show in the
-bare patch behind the dog, and white fluff clouds cover the seat, the rug
-and the floor, with puffs still drifting through the air. The evidence is
-everywhere, including a tuft on the dog's head and one stuck to its nose,
-yet its eyes look pointedly away, brows raised, mouth in a small smug
-smirk. Editorial cartoon staging with big readable shapes: comedic clarity
-and expressive charm over polish. Every element is drawn procedurally —
-sofa, torn cushions, springs, fluff clouds and dog — by the rasterizer in
-`main.py`, so the joke reads at a glance even at thumbnail size.
+A giant golden retriever sits proudly in a mountain of exploded sofa
+cushion fluff, wearing a torn sofa-fabric hero cape, eyes closed in smug
+pride, one paw pressed to his chest and the other presenting the
+wreckage. His speech bubble says it all: "I SAVED YOU FROM IT." The teal
+sofa halves are splayed outward with rolled armrests, jagged tears,
+cream lining, exposed springs and stuffing still bursting out, while
+the hero sits in one huge connected fluff mountain with his hind paws
+poking out and a tuft of evidence stuck on his head. Deep plum wall,
+bold ink outlines and big readable shapes: comedic clarity and
+expressive charm over polish, so the joke reads at a glance even at
+thumbnail size. Every element is drawn procedurally — sofa wreckage,
+springs, fluff mountain, cape and dog — by the rasterizer in `main.py`,
+rendered at 2x and box-downsampled for smooth edges.
 
 ## Run
 
