@@ -1,4 +1,4 @@
-# Sofa Fluff Denial: Pairwise Image Judge
+# Ho Ho No. — Santa Paws and the Exploded Sofa
 
 ![make.fun bounty](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1.svg)
 ![rank](https://make.fun/badge/u-bryanphan-sofa-fluff-denial-pairwise-image-judge-48346fd1/qingwaUU/sofa-fluff-0751-dec16/rank.svg)
@@ -8,19 +8,21 @@ Bounty: [Sofa Fluff Denial: Pairwise Image Judge](https://make.fun/bounty/u-brya
 
 ## Description
 
-A giant golden retriever sits proudly in a mountain of exploded sofa
-cushion fluff, wearing a torn sofa-fabric hero cape, eyes closed in smug
-pride, one paw pressed to his chest and the other presenting the
-wreckage. His speech bubble says it all: "I SAVED YOU FROM IT." The teal
-sofa halves are splayed outward with rolled armrests, jagged tears,
-cream lining, exposed springs and stuffing still bursting out, while
-the hero sits in one huge connected fluff mountain with his hind paws
-poking out and a tuft of evidence stuck on his head. Deep plum wall,
-bold ink outlines and big readable shapes: comedic clarity and
-expressive charm over polish, so the joke reads at a glance even at
-thumbnail size. Every element is drawn procedurally — sofa wreckage,
-springs, fluff mountain, cape and dog — by the rasterizer in `main.py`,
-rendered at 2x and box-downsampled for smooth edges.
+Christmas week, and the golden retriever has redecorated. He sits
+proudly upright in the exploded stuffing of a red three-seat sofa —
+back cushions, rolled arms, the centre cushion torn open with
+springs and lining bursting out beside him — wearing the cushion
+fluff as a Santa beard and a floppy cushion-fabric Santa hat. Eyes
+open, side-glancing at the viewer under raised innocent brows, one
+paw raised in a shrug, the other holding the NAUGHTY list with
+SOFA crossed out in red. His speech bubble says it all: "HO HO
+NO." Garland lights, a bone portrait knocked crooked by the blast,
+airborne tufts still settling, and the evidence (cushion button,
+zipper, fabric scrap) buried in the fluff drift he is sitting in.
+Bold ink outlines and big readable shapes: the joke reads at a
+glance, even at thumbnail size. Every element is drawn
+procedurally by the rasterizer in `main.py`, rendered at 2x and
+box-downsampled for smooth edges.
 
 ## Run
 

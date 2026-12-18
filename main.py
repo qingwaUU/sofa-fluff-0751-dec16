@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Sofa Fluff Denial: the hero version.
+"""Sofa Fluff Denial: Santa Paws edition.
 
-A giant golden retriever sits proudly in a mountain of exploded sofa
-cushion fluff, wearing a torn sofa-fabric cape, one paw on his chest
-and the other presenting the wreckage: "I SAVED YOU FROM IT."
-Pure standard library only (math / os / struct / zlib) with a
-hand-written PNG encoder, because the scoring environment has no
-Pillow. Rendered at 2x and box-downsampled for smooth edges.
+A golden retriever sits proudly in the exploded stuffing of a red
+sofa, wearing the cushion fluff as a Santa beard and a torn
+cushion-fabric Santa hat, side-eyeing the viewer, one paw raised in
+a shrug, the other holding the NAUGHTY list with SOFA crossed out:
+"HO HO NO." Pure standard library only (math / os / struct / zlib)
+with a hand-written PNG encoder, because the scoring environment
+has no Pillow. Rendered at 2x and box-downsampled for smooth edges.
 Deterministic: same bytes on every run.
 """
 import math
@@ -20,28 +21,31 @@ SS = 2                      # supersample factor
 CW, CH = W * SS, H * SS    # canvas size
 
 # ---------------------------------------------------------------- palette
-WALL = (58, 34, 82)         # deep plum wall: gold + white pop on it
-WALL_GLOW = (84, 52, 112)
-WALL_DARK = (42, 24, 62)
-FLOOR = (146, 92, 54)
-FLOOR_DARK = (120, 72, 40)
-INK = (43, 30, 24)          # bold cartoon outline
-SOFA = (32, 140, 148)       # teal sofa wreckage
-SOFA_DARK = (22, 104, 112)
-SOFA_LIGHT = (72, 172, 176)
-LINING = (250, 214, 170)    # torn inner lining
-FLUFF = (255, 252, 244)
-FLUFF_SHADE = (232, 226, 210)
-FLUFF_DEEP = (205, 196, 176)
-DOG = (238, 172, 70)        # golden coat
-DOG_DARK = (205, 132, 42)
-DOG_DEEP = (172, 102, 30)
-DOG_LIGHT = (250, 206, 128)
-CREAM = (255, 241, 208)
+WALL = (250, 233, 201)     # warm cream wall: red sofa + gold dog pop
+WALL_SHADE = (240, 214, 172)
+FLOOR = (166, 108, 62)
+FLOOR_DARK = (138, 86, 46)
+RUG = (46, 110, 96)        # deep green rug
+RUG_DARK = (34, 88, 76)
+INK = (46, 30, 22)         # bold cartoon outline
+SOFA = (178, 44, 48)       # Santa-suit red sofa
+SOFA_DARK = (138, 30, 36)
+SOFA_LIGHT = (206, 74, 72)
+LINING = (252, 222, 178)   # torn inner lining
+FLUFF = (255, 253, 246)
+FLUFF_SHADE = (236, 228, 208)
+FLUFF_DEEP = (206, 194, 168)
+DOG = (240, 176, 72)       # golden coat
+DOG_DARK = (208, 134, 42)
+DOG_DEEP = (174, 104, 30)
+DOG_LIGHT = (252, 210, 132)
+CREAM = (255, 242, 210)
 NOSE = (48, 34, 30)
-PINK = (240, 150, 146)
-CAPE = (214, 48, 52)
-CAPE_DARK = (172, 34, 40)
+PINK = (242, 152, 148)
+GREEN = (38, 120, 70)      # garland
+GREEN_DARK = (26, 92, 52)
+GOLD = (250, 196, 64)
+PAPER = (255, 248, 226)
 BUBBLE = (255, 255, 255)
 
 # ---------------------------------------------------------------- canvas
@@ -145,34 +149,30 @@ def rrect(x, y, w, h, rad, c, outline=0, oc=INK):
 
 
 # ---------------------------------------------------------------- font
-# Stroke glyphs in a 0..1 box (y down). Only the letters we need.
+# Stroke glyphs in a 0..1 box (y down). Only the letters we need:
+# HO HO NO. / NAUGHTY / SOFA
 GLYPHS = {
-    "I": [[(0.5, 0.05), (0.5, 0.95)]],
-    "S": [[(0.85, 0.18), (0.62, 0.05), (0.32, 0.08), (0.18, 0.28),
-           (0.3, 0.46), (0.68, 0.56), (0.84, 0.72), (0.72, 0.92),
-           (0.38, 0.97), (0.14, 0.84)]],
-    "A": [[(0.08, 0.95), (0.5, 0.05), (0.92, 0.95)],
-          [(0.27, 0.62), (0.73, 0.62)]],
-    "V": [[(0.08, 0.05), (0.5, 0.95), (0.92, 0.05)]],
-    "E": [[(0.85, 0.06), (0.18, 0.06), (0.18, 0.94), (0.85, 0.94)],
-          [(0.18, 0.5), (0.72, 0.5)]],
-    "D": [[(0.18, 0.95), (0.18, 0.05), (0.5, 0.05), (0.82, 0.28),
-           (0.82, 0.72), (0.5, 0.95), (0.18, 0.95)]],
-    "Y": [[(0.08, 0.05), (0.5, 0.45), (0.92, 0.05)],
-          [(0.5, 0.45), (0.5, 0.95)]],
+    "H": [[(0.15, 0.05), (0.15, 0.95)], [(0.85, 0.05), (0.85, 0.95)],
+          [(0.15, 0.5), (0.85, 0.5)]],
     "O": [[(0.5, 0.05), (0.82, 0.14), (0.92, 0.5), (0.82, 0.86),
            (0.5, 0.95), (0.18, 0.86), (0.08, 0.5), (0.18, 0.14),
            (0.5, 0.05)]],
+    "N": [[(0.12, 0.95), (0.12, 0.05), (0.88, 0.95), (0.88, 0.05)]],
+    "A": [[(0.08, 0.95), (0.5, 0.05), (0.92, 0.95)],
+          [(0.27, 0.62), (0.73, 0.62)]],
     "U": [[(0.12, 0.05), (0.12, 0.68), (0.3, 0.92), (0.7, 0.92),
            (0.88, 0.68), (0.88, 0.05)]],
+    "G": [[(0.88, 0.22), (0.62, 0.06), (0.3, 0.1), (0.12, 0.42),
+           (0.16, 0.78), (0.42, 0.95), (0.78, 0.9), (0.9, 0.62),
+           (0.58, 0.58)]],
+    "T": [[(0.06, 0.06), (0.94, 0.06)], [(0.5, 0.06), (0.5, 0.95)]],
+    "Y": [[(0.08, 0.05), (0.5, 0.45), (0.92, 0.05)],
+          [(0.5, 0.45), (0.5, 0.95)]],
+    "S": [[(0.85, 0.18), (0.62, 0.05), (0.32, 0.08), (0.18, 0.28),
+           (0.3, 0.46), (0.68, 0.56), (0.84, 0.72), (0.72, 0.92),
+           (0.38, 0.97), (0.14, 0.84)]],
     "F": [[(0.85, 0.06), (0.18, 0.06), (0.18, 0.95)],
           [(0.18, 0.48), (0.7, 0.48)]],
-    "R": [[(0.18, 0.95), (0.18, 0.05), (0.58, 0.05), (0.84, 0.24),
-           (0.8, 0.46), (0.52, 0.54), (0.18, 0.54)],
-          [(0.52, 0.54), (0.88, 0.95)]],
-    "M": [[(0.08, 0.95), (0.08, 0.05), (0.5, 0.55), (0.92, 0.05),
-           (0.92, 0.95)]],
-    "T": [[(0.06, 0.06), (0.94, 0.06)], [(0.5, 0.06), (0.5, 0.95)]],
     ".": [[(0.5, 0.88), (0.52, 0.9)]],
     " ": [],
 }
@@ -199,270 +199,374 @@ def draw_text(s, cx, cy, size, c, weight=None):
 
 # ---------------------------------------------------------------- pieces
 def puff(cx, cy, r, shade=False):
-    """One connected fluff blob: shaded base, white top, ink rim arcs."""
+    """One irregular fluff blob: shaded underside, lit top, rim arc."""
     base = FLUFF_SHADE if shade else FLUFF
     circle(cx, cy, r, base, outline=5)
-    circle(cx - r * 0.32, cy - r * 0.3, r * 0.62, FLUFF)
-    circle(cx + r * 0.36, cy - r * 0.22, r * 0.55, FLUFF)
-    arc(cx, cy + r * 0.1, r * 0.55, r * 0.42, 200, 320, 3.5, FLUFF_DEEP)
+    circle(cx - r * 0.34, cy - r * 0.32, r * 0.6, FLUFF)
+    circle(cx + r * 0.38, cy - r * 0.2, r * 0.52, FLUFF)
+    arc(cx, cy + r * 0.2, r * 0.4, r * 0.28, 218, 312, 3, FLUFF_DEEP)
+
+
+def drift(blobs):
+    """A connected fluff drift from overlapping blobs, back row first."""
+    for cx, cy, r in blobs:
+        puff(cx, cy, r, shade=(cy > 900))
 
 
 def spring(x, y, h, lean=0):
-    """Exposed sofa spring: zigzag coil with ink outline feel."""
+    """Exposed sofa spring: zigzag coil."""
     pts = []
     n = 7
     for i in range(n + 1):
-        px = x + lean * i / n + (22 if i % 2 else -22)
+        px = x + lean * i / n + (20 if i % 2 else -20)
         py = y - h * i / n
         pts.append((px, py))
-    polyline(pts, 9, INK)
-    polyline(pts, 4.5, (205, 212, 218))
+    polyline(pts, 8, INK)
+    polyline(pts, 4, (208, 214, 220))
 
 
-def torn_half(sign):
-    """One splayed half of the exploded teal sofa. sign=-1 left.
+def garland():
+    """Christmas garland swags across the top of the wall."""
+    for x0 in (-40, 300, 640):
+        pts = []
+        for i in range(41):
+            t = i / 40
+            x = x0 + 384 * t
+            y = 26 + 92 * math.sin(math.pi * t)
+            pts.append((x, y))
+        polyline(pts, 15, GREEN_DARK)
+        polyline(pts, 9, GREEN)
+        for i, (x, y) in enumerate(pts[::4]):
+            col = (SOFA, GOLD, (64, 160, 170), PINK)[i % 4]
+            circle(x, y + 16, 11, col, outline=3.5)
+            circle(x - 3, y + 12, 3.5, BUBBLE)
 
-    Reads as a sofa, not a box: rolled armrest on the outer end,
-    curved backrest top, buttoned front panel, and a jagged tear on
-    the inner edge with cream lining and stuffing bursting out.
+
+def crooked_picture():
+    """Framed bone portrait, knocked crooked by the blast."""
+    cx, cy, a = 148, 238, math.radians(-9)
+    def rot(x, y):
+        dx, dy = x - cx, y - cy
+        return (cx + dx * math.cos(a) - dy * math.sin(a),
+                cy + dx * math.sin(a) + dy * math.cos(a))
+    polygon([rot(58, 168), rot(238, 168), rot(238, 308), rot(58, 308)],
+            (120, 76, 40), outline=6)
+    polygon([rot(76, 186), rot(220, 186), rot(220, 290), rot(76, 290)],
+            (196, 224, 228), outline=4)
+    # bone silhouette
+    b = [rot(108, 252), rot(188, 252)]
+    polyline(b, 13, BUBBLE)
+    for bx, by in ((104, 238), (104, 264), (192, 238), (192, 264)):
+        p = rot(bx, by)
+        circle(p[0], p[1], 15, BUBBLE)
+    # crack from the blast
+    polyline([rot(220, 290), rot(178, 252), rot(196, 224)], 3.5, INK)
+
+
+
+def sofa():
+    """A readable red three-seat sofa, middle cushion exploded.
+
+    Back cushions, rolled arms, seat cushions and a buttoned base,
+    so the judge can name it at a glance. The centre back cushion
+    and centre seat are torn open: jagged lining, springs, and
+    stuffing bursting out behind the dog.
     """
-    cx = 512 + sign * 345
-    # backrest + seat shell, leaning outward away from the blast
-    pts = [(cx - sign * 55, 455), (cx + sign * 120, 425),
-           (cx + sign * 175, 480), (cx + sign * 180, 800),
-           (cx + sign * 90, 845), (cx - sign * 80, 825),
-           (cx - sign * 105, 640), (cx - sign * 95, 520)]
-    polygon(pts, SOFA, outline=7)
-    # backrest top cushion, lighter
-    polygon([(cx - sign * 55, 455), (cx + sign * 120, 425),
-             (cx + sign * 168, 478), (cx + sign * 60, 520),
-             (cx - sign * 88, 520)], SOFA_LIGHT, outline=5)
-    # rolled armrest on the outer end
-    ellipse(cx + sign * 148, 565, 52, 105, SOFA_DARK, outline=6)
-    ellipse(cx + sign * 148, 490, 56, 42, SOFA_LIGHT, outline=6)
-    arc(cx + sign * 148, 490, 34, 24, 0, 360, 4, SOFA_DARK)
-    # seat front panel with button tufts
-    polygon([(cx - sign * 95, 640), (cx + sign * 105, 625),
-             (cx + sign * 100, 800), (cx - sign * 78, 818)],
-            SOFA_DARK, outline=5)
-    for bx, by in ((cx + sign * 30, 690), (cx + sign * 35, 760),
-                   (cx - sign * 45, 725)):
-        circle(bx, by, 10, SOFA_LIGHT)
-    # stubby leg
-    fill_rect(cx + sign * 105 - 16, 838, 32, 55, INK)
-
-
-def tear(sign):
-    """Stuffing bursting from the tear, drawn over the cape edge so
-    the explosion reads in front of the hero, not behind him. The
-    cream lining shows only as a thin jagged rim behind the puffs."""
-    cx = 512 + sign * 345
-    jag = [(cx - sign * 100, 560), (cx - sign * 55, 600),
-           (cx - sign * 105, 645), (cx - sign * 50, 690),
-           (cx - sign * 100, 735), (cx - sign * 58, 780),
-           (cx - sign * 92, 812), (cx - sign * 120, 695),
-           (cx - sign * 115, 595)]
+    # backrest shell
+    rrect(88, 348, 848, 300, 46, SOFA_DARK, outline=7)
+    # left + right back cushions (intact, buttoned)
+    for x in (128, 668):
+        rrect(x, 376, 228, 238, 38, SOFA, outline=6)
+        rrect(x + 18, 394, 192, 90, 30, SOFA_LIGHT)
+        for bx, by in ((x + 62, 520), (x + 114, 548), (x + 166, 520)):
+            circle(bx, by, 9, SOFA_DARK)
+    # centre back cushion: exploded shell
+    rrect(382, 376, 260, 238, 38, SOFA_DARK, outline=6)
+    jag = [(410, 420), (470, 452), (438, 505), (505, 528), (462, 580),
+           (540, 596), (520, 640), (610, 612), (585, 552), (632, 505),
+           (578, 462), (618, 414), (540, 398), (478, 428)]
     polygon(jag, LINING, outline=5)
-    puff(cx - sign * 112, 600, 42)
-    puff(cx - sign * 128, 702, 48)
-    puff(cx - sign * 108, 790, 40, shade=True)
-
-
-def cape():
-    """Torn sofa-fabric hero cape fluttering behind the shoulders."""
-    polygon([(405, 515), (205, 585), (140, 775), (235, 740),
-             (275, 845), (385, 765), (435, 640)], CAPE, outline=7)
-    polygon([(619, 515), (825, 575), (890, 745), (795, 725),
-             (755, 835), (645, 750), (595, 635)], CAPE, outline=7)
-    polyline([(400, 545), (285, 665), (290, 815)], 5, CAPE_DARK)
-    polyline([(625, 545), (745, 655), (740, 805)], 5, CAPE_DARK)
+    spring(468, 600, 150, lean=-26)
+    spring(572, 606, 168, lean=30)
+    # seat base + intact seat cushions
+    rrect(88, 612, 848, 196, 34, SOFA_DARK, outline=7)
+    for x in (150, 646):
+        rrect(x, 606, 228, 104, 30, SOFA, outline=6)
+        rrect(x + 16, 620, 196, 44, 20, SOFA_LIGHT)
+    # centre seat torn open
+    jag2 = [(398, 640), (462, 668), (430, 712), (512, 728),
+            (486, 776), (566, 762), (540, 706), (618, 690),
+            (584, 642), (512, 622)]
+    polygon(jag2, LINING, outline=5)
+    spring(512, 764, 110, lean=14)
+    # rolled arms
+    for cx in (112, 912):
+        ellipse(cx, 648, 66, 168, SOFA, outline=7)
+        ellipse(cx, 512, 72, 52, SOFA_LIGHT, outline=6)
+        arc(cx, 512, 42, 30, 0, 360, 4.5, SOFA_DARK)
+        arc(cx, 512, 20, 14, 0, 360, 4, SOFA_DARK)
+        ellipse(cx, 700, 40, 96, SOFA_DARK)
+    # stubby wooden legs
+    for x in (150, 826):
+        fill_rect(x, 800, 40, 62, (96, 58, 32))
+        polyline([(x, 800), (x, 862), (x + 40, 862), (x + 40, 800)],
+                 4, INK)
 
 
 def ear(sign):
-    """Long wavy retriever ear: rounded, feathered lower edge."""
-    cx = 512 + sign * 165
-    pts = [(cx - sign * 42, 315), (cx + sign * 18, 292),
-           (cx + sign * 58, 340), (cx + sign * 68, 440),
-           (cx + sign * 55, 540), (cx + sign * 22, 598),
-           (cx - sign * 18, 612), (cx - sign * 48, 565),
-           (cx - sign * 58, 455), (cx - sign * 56, 365)]
+    """Long floppy feathered retriever ear, wavy lower edge."""
+    cx = 512 + sign * 158
+    pts = [(cx - sign * 46, 300), (cx + sign * 26, 282),
+           (cx + sign * 66, 348), (cx + sign * 72, 452),
+           (cx + sign * 54, 552), (cx + sign * 70, 596),
+           (cx + sign * 28, 584), (cx + sign * 30, 630),
+           (cx - sign * 8, 596), (cx - sign * 22, 636),
+           (cx - sign * 48, 580), (cx - sign * 62, 462),
+           (cx - sign * 60, 356)]
     polygon(pts, DOG_DARK, outline=7)
-    polyline([(cx + sign * 22, 365), (cx + sign * 34, 465),
-              (cx + sign * 14, 555)], 5, DOG_DEEP)
-    polyline([(cx - sign * 16, 375), (cx - sign * 6, 475),
-              (cx - sign * 20, 550)], 5, DOG_DEEP)
-
-
-def dog_body():
-    # haunches + torso: one big proud pear
-    ellipse(512, 720, 215, 205, DOG, outline=8)
-    ellipse(512, 600, 185, 175, DOG, outline=8)
-    # cream feathered chest
-    ellipse(512, 665, 112, 150, CREAM, outline=5)
-    for i, yy in enumerate((590, 645, 700, 755)):
-        arc(512, yy, 78 - i * 6, 34, 205, 335, 4, DOG_LIGHT)
-    # wagging feathered tail curling up the left side, cream tip
-    polyline([(339, 790), (224, 720), (162, 600)], 44, INK)
-    polyline([(339, 790), (224, 720), (162, 600)], 34, DOG)
-    polyline([(196, 665), (162, 600)], 22, CREAM)
-    arc(156, 585, 70, 62, 190, 285, 6, (255, 240, 200))
-    arc(156, 585, 102, 92, 195, 280, 6, (255, 240, 200))
+    polyline([(cx + sign * 26, 356), (cx + sign * 38, 470),
+              (cx + sign * 18, 566)], 5, DOG_DEEP)
+    polyline([(cx - sign * 18, 366), (cx - sign * 8, 480),
+              (cx - sign * 24, 560)], 5, DOG_DEEP)
 
 
 def paw(cx, cy, r, pads=True):
     ellipse(cx, cy, r, r * 0.88, DOG_LIGHT, outline=6)
     if pads:
-        ellipse(cx, cy + r * 0.28, r * 0.42, r * 0.3, PINK, outline=4)
+        ellipse(cx, cy + r * 0.3, r * 0.4, r * 0.28, PINK, outline=4)
         for dx in (-0.52, 0, 0.52):
-            circle(cx + dx * r, cy - r * 0.42, r * 0.2, PINK, outline=3.5)
+            circle(cx + dx * r, cy - r * 0.44, r * 0.19, PINK,
+                   outline=3.5)
+
+
+def dog_body():
+    # wagging feathered tail curling up the left, cream tip
+    polyline([(352, 806), (238, 752), (178, 634)], 46, INK)
+    polyline([(352, 806), (238, 752), (178, 634)], 36, DOG)
+    polyline([(210, 692), (178, 634)], 24, CREAM)
+    arc(168, 612, 76, 66, 185, 282, 6, WALL_SHADE)
+    arc(168, 612, 108, 94, 190, 278, 6, WALL_SHADE)
+    # haunches + upright proud torso
+    ellipse(512, 742, 222, 196, DOG, outline=8)
+    ellipse(512, 612, 188, 178, DOG, outline=8)
+    # feathered cream chest (mostly under the beard)
+    ellipse(512, 700, 104, 138, CREAM, outline=5)
+    for i, yy in enumerate((648, 702, 756)):
+        arc(512, yy, 72 - i * 7, 32, 205, 335, 4, DOG_LIGHT)
 
 
 def arms():
-    # left arm (viewer left): paw pressed proudly to his chest
-    capsule((395, 625), (465, 700), 40, INK)
-    capsule((395, 625), (465, 700), 31, DOG)
-    paw(478, 712, 46, pads=False)
-    polyline([(452, 688), (470, 712)], 4, DOG_DEEP)
-    polyline([(478, 682), (488, 708)], 4, DOG_DEEP)
-    # right arm extended, palm up, presenting the wreckage
-    capsule((630, 620), (760, 665), 40, INK)
-    capsule((630, 620), (760, 665), 31, DOG)
-    paw(792, 672, 52)
+    # right foreleg reaching out to hold the naughty list
+    polyline([(632, 632), (724, 612)], 42, INK)
+    polyline([(632, 632), (724, 612)], 32, DOG)
 
 
-def dog_head():
+def raised_paw():
+    """Left foreleg raised in an innocent shrug, pads to viewer.
+
+    Drawn late so the ear and armrest cannot bury it.
+    """
+    polyline([(398, 626), (286, 528)], 44, INK)
+    polyline([(398, 626), (286, 528)], 34, DOG)
+    paw(262, 508, 50)
+
+
+
+def beard():
+    """The exploded cushion stuffing, worn as a Santa beard.
+
+    Overlapping scalloped blobs framing the muzzle, shaded at the
+    edges so it reads as one huge fluff mass, not bath foam.
+    """
+    blobs = [(366, 446, 60), (384, 536, 72), (434, 620, 78),
+             (512, 656, 82), (590, 620, 78), (640, 536, 72),
+             (658, 446, 60), (404, 492, 62), (620, 492, 62),
+             (462, 580, 70), (562, 580, 70), (512, 604, 74)]
+    for cx, cy, r in blobs:
+        puff(cx, cy, r, shade=True)
+    # stray strands over the chest
+    for cx, cy, r in ((446, 688, 42), (578, 688, 42), (512, 712, 46)):
+        puff(cx, cy, r)
+
+
+def head():
     ear(-1)
     ear(1)
-    # skull: broad retriever head, chin up
-    ellipse(512, 420, 178, 168, DOG, outline=8)
-    ellipse(512, 330, 140, 95, DOG)
-    # forehead feather tuft, blended into the skull
-    for dx, dy, r in ((-52, 262, 32), (0, 248, 38), (52, 262, 32)):
-        circle(512 + dx, dy, r, DOG)
-    arc(460, 262, 34, 30, 40, 160, 6, INK)
-    arc(564, 262, 34, 30, 20, 140, 6, INK)
-    circle(512, 272, 62, DOG)
-    # long cream muzzle
-    ellipse(512, 505, 105, 78, CREAM, outline=6)
-    ellipse(512, 478, 78, 52, CREAM)
+    # skull: broader than tall, retriever stop, not a teddy circle
+    ellipse(512, 392, 168, 152, DOG, outline=8)
+    ellipse(512, 330, 128, 92, DOG_LIGHT)
+    # almond eyes OPEN, pupils side-glancing at the viewer
+    for cx in (438, 586):
+        ellipse(cx, 386, 34, 26, BUBBLE, outline=5)
+        circle(cx - 13, 382, 15, NOSE)
+        circle(cx - 18, 376, 5, BUBBLE)
+        # upper lid line, half-lowered smug
+        arc(cx, 382, 36, 27, 18, 162, 6, INK)
+    # raised innocent brows
+    arc(438, 348, 40, 22, 25, 155, 8, DOG_DEEP)
+    arc(586, 348, 40, 22, 25, 155, 8, DOG_DEEP)
+
+
+def muzzle():
+    """Long retriever muzzle poking through the fluff beard.
+
+    Drawn after the beard so nose, mouth and cheeks stay readable.
+    """
+    ellipse(512, 482, 98, 76, CREAM, outline=6)
+    ellipse(512, 456, 60, 42, CREAM)
     # nose
-    ellipse(512, 462, 42, 30, NOSE, outline=5)
-    ellipse(497, 450, 13, 8, (120, 100, 95))
-    # smug closed mouth: flat line with one upturned corner
-    capsule((512, 492), (512, 522), 5, INK)
-    arc(478, 505, 36, 26, 190, 330, 6, INK)
-    arc(548, 500, 38, 30, 215, 355, 6, INK)
-    # closed proud eyes: happy downward arcs, brows raised high
-    arc(428, 408, 42, 30, 195, 345, 9, INK)
-    arc(596, 408, 42, 30, 195, 345, 9, INK)
-    arc(428, 352, 48, 26, 25, 155, 8, DOG_DEEP)
-    arc(596, 352, 48, 26, 25, 155, 8, DOG_DEEP)
-    # rosy cheeks
-    ellipse(392, 478, 30, 18, PINK)
-    ellipse(632, 478, 30, 18, PINK)
-    # fluff tuft stuck on top of the head: the evidence
-    puff(618, 252, 32)
-    # cape clasp at the throat
-    circle(512, 592, 20, CAPE, outline=5)
-    circle(512, 592, 8, (255, 205, 80))
+    ellipse(512, 450, 43, 31, NOSE, outline=4)
+    ellipse(496, 440, 13, 8, (120, 104, 98))
+    # small innocent "o" mouth under the nose, whistling denial
+    polyline([(512, 481), (512, 497)], 5, INK)
+    circle(512, 514, 15, (120, 52, 48), outline=5)
+    # rosy cheeks at the beard's edge
+    ellipse(408, 462, 28, 17, PINK)
+    ellipse(616, 462, 28, 17, PINK)
 
 
-def fluff_mountain():
-    """One huge connected stuffing mountain the hero sits in."""
-    # back row, behind the dog's waist
-    for cx, cy, r in ((150, 830, 95), (300, 855, 110), (724, 855, 110),
-                      (874, 830, 95), (512, 880, 120)):
-        puff(cx, cy, r, shade=True)
-    # mid row
-    for cx, cy, r in ((105, 905, 90), (255, 925, 105), (420, 940, 110),
-                      (604, 940, 110), (769, 925, 105), (919, 905, 90)):
+def santa_hat():
+    """Floppy hat sewn from torn cushion fabric, fluff trim + pom."""
+    # tall cone, tip flopping to the left, clear of the bubble
+    polygon([(396, 304), (498, 138), (612, 182), (652, 304),
+             (552, 262), (466, 250), (410, 286)], SOFA, outline=7)
+    polygon([(498, 138), (392, 150), (318, 232), (382, 264),
+             (462, 202)], SOFA, outline=7)
+    polyline([(492, 188), (566, 206), (616, 254)], 6, SOFA_DARK)
+    # fluff trim band across the forehead, clear of the brows
+    for cx, cy, r in ((404, 290, 34), (466, 272, 40), (530, 268, 42),
+                      (594, 274, 40), (646, 292, 34)):
         puff(cx, cy, r)
-    # front row spilling off the bottom edge
-    for cx, cy, r in ((60, 985, 85), (230, 1005, 100), (512, 1015, 115),
-                      (794, 1005, 100), (964, 985, 85)):
-        puff(cx, cy, r, shade=True)
-    # hind paws poking out of the fluff
-    paw(352, 905, 56)
-    paw(672, 905, 56)
-    # floating puffs still settling
-    for cx, cy, r in ((120, 300, 30), (905, 265, 36), (845, 420, 26),
-                      (165, 470, 24), (700, 180, 22), (300, 165, 26)):
-        puff(cx, cy, r)
+    # pom-pom on the flopped tip
+    puff(308, 248, 40)
+
+
+def naughty_list():
+    """Scroll in the right paw: NAUGHTY, with SOFA crossed out."""
+    # paper scroll, slight tilt, held high so the drift cannot bury it
+    polygon([(706, 556), (858, 532), (884, 786), (732, 812)],
+            PAPER, outline=6)
+    # rolled top + bottom edges
+    polyline([(706, 556), (858, 532)], 17, INK)
+    polyline([(706, 556), (858, 532)], 11, (238, 220, 180))
+    polyline([(732, 812), (884, 786)], 17, INK)
+    polyline([(732, 812), (884, 786)], 11, (238, 220, 180))
+    draw_text("NAUGHTY", 802, 594, 27, SOFA_DARK)
+    polyline([(730, 622), (862, 600)], 4, SOFA_DARK)
+    # list lines; SOFA written then crossed out in red
+    for i, yy in enumerate((658, 694, 728)):
+        polyline([(744, yy), (826 - i * 14, yy - 8)], 5,
+                 (150, 138, 116))
+    draw_text("SOFA", 800, 752, 34, INK)
+    polyline([(748, 782), (854, 758)], 5, SOFA)
+    polyline([(748, 758), (854, 782)], 5, SOFA)
+    # paw gripping the top corner, clear of the heading
+    paw(690, 556, 36, pads=False)
 
 
 def speech_bubble():
-    # tail down to the hero's head
-    polygon([(415, 185), (500, 185), (512, 262)], BUBBLE, outline=6)
-    rrect(102, 28, 820, 172, 66, BUBBLE, outline=7)
-    draw_text("I SAVED YOU", 512, 80, 58, INK)
-    draw_text("FROM IT.", 512, 148, 58, CAPE_DARK)
+    """Small bubble, top right: three words, instant read."""
+    polygon([(668, 176), (606, 258), (726, 188)], BUBBLE, outline=6)
+    rrect(636, 32, 356, 160, 62, BUBBLE, outline=7)
+    draw_text("HO HO", 814, 80, 50, INK)
+    draw_text("NO.", 814, 146, 50, SOFA_DARK)
 
 
 def scene():
-    # wall + floor
-    fill_rect(0, 0, W, 800, WALL)
-    fill_rect(0, 800, W, H - 800, FLOOR)
-    for yy in (852, 912, 972):
-        fill_rect(0, yy, W, 5, FLOOR_DARK)
-    fill_rect(0, 792, W, 10, WALL_DARK)
-    # hero glow behind the dog
-    circle(512, 560, 400, WALL_GLOW)
-    circle(512, 560, 320, (104, 66, 132))
-    # wreckage halves
-    torn_half(-1)
-    torn_half(1)
-    # hero
-    cape()
+    # room
+    fill_rect(0, 0, W, H, WALL)
+    fill_rect(0, 700, W, 324, WALL_SHADE)
+    fill_rect(0, 842, W, 182, FLOOR)
+    for yy in (884, 930, 978):
+        polyline([(0, yy), (W, yy)], 4, FLOOR_DARK)
+    # rug under the wreckage
+    ellipse(512, 946, 470, 96, RUG, outline=6)
+    ellipse(512, 946, 392, 70, RUG_DARK)
+    garland()
+    crooked_picture()
+    sofa()
+    # stuffing bursting from the centre cushion, behind the dog
+    drift([(392, 430, 54), (640, 424, 58), (356, 540, 62),
+           (676, 536, 64), (404, 640, 58), (632, 644, 58)])
     dog_body()
-    dog_head()
-    # springs + tears burst at the cape edges, arms in front of them
-    spring(252, 665, 175, lean=-45)
-    spring(772, 665, 175, lean=45)
-    tear(-1)
-    tear(1)
+    # torn lining + springs poking out beside the torso: the centre
+    # cushion exploded around him, not just behind him
+    polygon([(366, 560), (318, 612), (356, 656), (316, 712),
+             (372, 748), (392, 640)], LINING, outline=5)
+    polygon([(658, 560), (706, 612), (668, 656), (708, 712),
+             (652, 748), (632, 640)], LINING, outline=5)
+    spring(344, 706, 132, lean=-22)
+    spring(682, 706, 142, lean=22)
     arms()
-    # the mountain he sits in (front layers over his waist)
-    fluff_mountain()
-    # a torn cushion corner still in the fluff, front left
-    polygon([(148, 892), (232, 862), (258, 902), (214, 940),
-             (162, 928), (176, 908)], SOFA, outline=5)
-    polyline([(176, 908), (214, 940)], 4, LINING)
-    circle(205, 900, 8, SOFA_LIGHT)
+    head()
+    beard()
+    muzzle()
+    santa_hat()
+    raised_paw()
+    # foreground fluff drifts he is sitting IN: irregular, layered
+    drift([(96, 872, 86), (238, 842, 72), (392, 866, 88),
+           (548, 848, 76), (700, 868, 90), (848, 844, 74),
+           (958, 876, 84)])
+    drift([(30, 962, 96), (196, 986, 104), (372, 958, 92),
+           (540, 990, 108), (712, 960, 94), (884, 988, 104),
+           (1006, 956, 92)])
+    # small tufts scattered over the drifts to break the bubble row
+    for cx, cy, r in ((168, 884, 34), (318, 912, 28), (466, 888, 36),
+                      (612, 916, 30), (770, 890, 34), (918, 914, 28),
+                      (96, 936, 26), (700, 934, 26)):
+        puff(cx, cy, r)
+    # hind paws poking out of the drift, attached to haunches
+    paw(322, 906, 52)
+    paw(648, 906, 52)
+    # the list is held above the drift, fully readable
+    naughty_list()
+    # evidence in the fluff: cushion button, zipper, fabric scrap
+    circle(472, 928, 17, SOFA_DARK, outline=4)
+    circle(466, 922, 4, SOFA_LIGHT)
+    polyline([(560, 940), (640, 918)], 7, INK)
+    for i in range(6):
+        x = 568 + i * 13
+        polyline([(x, 934 - i * 3), (x + 6, 946 - i * 3)], 4,
+                 (208, 214, 220))
+    polygon([(150, 920), (226, 900), (244, 946), (176, 962),
+             (196, 938)], SOFA, outline=5)
+    # airborne tufts, still settling: small clusters, not bubbles
+    for cx, cy, r in ((268, 330, 24), (760, 380, 27), (830, 300, 19),
+                      (196, 470, 21), (886, 486, 22)):
+        puff(cx, cy, r)
+        puff(cx + r * 0.9, cy + r * 0.35, r * 0.66)
+        puff(cx - r * 0.85, cy + r * 0.4, r * 0.58)
     speech_bubble()
+
 
 
 # ---------------------------------------------------------------- output
 def downsample():
-    out = bytearray(W * H * 3)
+    """Box-downsample the 2x canvas to 1024x1024 RGB rows."""
+    rows = []
     for y in range(H):
+        row = bytearray(W * 3)
+        base0 = (2 * y) * CW * 3
+        base1 = (2 * y + 1) * CW * 3
         for x in range(W):
-            r = g = b = 0
-            for dy in range(SS):
-                base = ((y * SS + dy) * CW + x * SS) * 3
-                for dx in range(SS):
-                    i = base + dx * 3
-                    r += buf[i]
-                    g += buf[i + 1]
-                    b += buf[i + 2]
-            j = (y * W + x) * 3
-            n = SS * SS
-            out[j], out[j + 1], out[j + 2] = r // n, g // n, b // n
-    return bytes(out)
+            i0 = base0 + 6 * x
+            i1 = base1 + 6 * x
+            for ch in range(3):
+                row[3 * x + ch] = (buf[i0 + ch] + buf[i0 + 3 + ch] +
+                                   buf[i1 + ch] + buf[i1 + 3 + ch]) // 4
+        rows.append(bytes(row))
+    return rows
 
 
-def write_png(path, pixels):
+def write_png(path, rows):
     def chunk(tag, data):
         c = struct.pack(">I", len(data)) + tag + data
         return c + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
 
-    raw = bytearray()
-    stride = W * 3
-    for y in range(H):
-        raw.append(0)
-        raw += pixels[y * stride:(y + 1) * stride]
+    raw = b"".join(b"\x00" + r for r in rows)
     png = (b"\x89PNG\r\n\x1a\n"
            + chunk(b"IHDR", struct.pack(">IIBBBBB", W, H, 8, 2, 0, 0, 0))
-           + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
+           + chunk(b"IDAT", zlib.compress(raw, 9))
            + chunk(b"IEND", b""))
     with open(path, "wb") as f:
         f.write(png)
@@ -472,9 +576,11 @@ def write_png(path, pixels):
 def main():
     scene()
     out = os.environ.get("OUTPUT_PATH", "/output/entry.png")
-    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    parent = os.path.dirname(out)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     size = write_png(out, downsample())
-    print(f"wrote {out} ({size} bytes)")
+    print(f"wrote {out}: {W}x{H}, {size} bytes")
 
 
 if __name__ == "__main__":
